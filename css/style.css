@@ -1,0 +1,670 @@
+/* Navbar Gradient */
+.navbar {
+    background: linear-gradient(135deg, #00acc1, #006064, #26c6da);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 15px #413f3f;
+}
+
+/* ================== Navbar Brand Shimmer + Split + Fade ================== */
+.navbar-brand.shimmer span {
+    display: inline-block;
+    font-weight: bold;
+    font-size: 1.9rem;
+    font-family:Arial, Helvetica, sans-serif;
+    background: linear-gradient(56deg, #43e9ff, #75efff,#000000 ,#000000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 2s linear infinite;
+
+    /* Setup for smooth transition */
+    transition: transform 0.7s ease, opacity 0.7s ease;
+}
+
+/* Shimmer gradient animation */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Hover: letters split and fade out */
+.navbar-brand.shimmer:hover span:nth-child(odd) {
+    transform: translate(-20px, -20px) rotate(-20deg);
+    opacity: 0;
+}
+.navbar-brand.shimmer:hover span:nth-child(even) {
+    transform: translate(20px, 20px) rotate(20deg);
+    opacity: 0;
+}
+
+/* When hover ends, letters return smoothly to original place and opacity */
+
+/* Hover effect: letters split randomly */
+.navbar-brand.shimmer:hover span:nth-child(odd) {
+    transform: translate(-3px, -5px) rotate(-5deg);
+}
+.navbar-brand.shimmer:hover span:nth-child(even) {
+    transform: translate(3px, 5px) rotate(5deg);
+}
+
+/* ================== Navbar Links ================== */
+.nav-link {
+    position: relative;
+    color: #ffffff !important; /* white default */
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #00e5ff; /* bright cyan underline */
+    transition: width 0.3s ease-in-out;
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+.nav-link {
+    color: #ffffff !important; /* normal white */
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-link:hover {
+    background: linear-gradient(120deg,#ffffff, #000000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+/* ================== Contact Button ================== */
+.btn-contact {
+    color: #ffffff;
+    border: 2px solid #26c6da;
+    background: linear-gradient(45deg, #000000, #000000);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+.btn-contact:hover {
+    transform: scale(1.1);
+    background: linear-gradient(45deg, #4dd0e1, #80deea);
+    color: #000;
+    border-color: #80deea;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+/* ================== Sections Fade-in ================== */
+body { scroll-behavior: smooth; }
+section {
+    padding: 100px 20px;
+    min-height: 100vh;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================== Modal Animation ================== */
+.modal.fade .modal-dialog {
+    transform: translateY(-50px);
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+.modal.show .modal-dialog {
+    transform: translateY(0);
+}
+
+/* Home   */
+.home-images .big-img {
+  width: 100%;       /* full width of its container */
+  max-width: 500px;  /* optional max width */
+  height: 400px;     /* set the desired height */
+  object-fit: cover; /* ensures image fills the box without distortion */
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+/* Home Section */
+.home-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0098ac, #26c6da);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    padding: 50px 20px;
+}
+
+.home-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home-text {
+    max-width: 600px;
+}
+
+.home-title {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+
+/* ================== Base Letter Styling ================== */
+.home-title {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #000000;
+  justify-content: center;
+}
+
+.home-title span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-50px) rotate(-20deg) scale(0.5);
+  animation: flyIn 1s forwards;
+}
+
+/* ================== Stagger Each Letter ================== */
+.home-title span:nth-child(1) { animation-delay: 0s; }
+.home-title span:nth-child(2) { animation-delay: 0.1s; }
+.home-title span:nth-child(3) { animation-delay: 0.2s; }
+.home-title span:nth-child(4) { animation-delay: 0.3s; }
+.home-title span:nth-child(5) { animation-delay: 0.4s; }
+.home-title span:nth-child(6) { animation-delay: 0.5s; }
+.home-title span:nth-child(7) { animation-delay: 0.6s; }
+.home-title span:nth-child(8) { animation-delay: 0.7s; }
+.home-title span:nth-child(9) { animation-delay: 0.8s; }
+.home-title span:nth-child(10) { animation-delay: 0.9s; }
+.home-title span:nth-child(11) { animation-delay: 1s; }
+.home-title span:nth-child(12) { animation-delay: 1.1s; }
+.home-title span:nth-child(13) { animation-delay: 1.2s; }
+.home-title span:nth-child(14) { animation-delay: 1.3s; }
+
+/* ================== Fly-in Animation ================== */
+@keyframes flyIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) rotate(-20deg) scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(10px) rotate(10deg) scale(1.1);
+  }
+  80% {
+    transform: translateY(-5px) rotate(-5deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
+/* ================== Hover Shimmer ================== */
+.home-title span:hover {
+  background: linear-gradient(90deg, #00acc1, #26c6da, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerHover 1s ease-in-out infinite;
+}
+
+@keyframes shimmerHover {
+  0% { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.home-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s forwards 0.5s;
+}
+
+.btn-contact {
+    background: linear-gradient(45deg, #000000, #000000);
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-contact:hover {
+    background: linear-gradient(45deg, #000000, #26c6da);
+    transform: scale(1.1);
+    color: #ffffff;
+}
+
+/* Floating Images Animation */
+.home-images {
+    position: relative;
+    max-width: 500px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.img-float {
+    width: 120px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.img1 { animation-delay: 0s; }
+.img2 { animation-delay: 0.5s; }
+.img3 { animation-delay: 1s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Fade-in Up Animation */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media(max-width: 768px){
+    .home-container { flex-direction: column; align-items: center; text-align: center; }
+    .home-images { margin-top: 30px; justify-content: center; }
+    .home-title { font-size: 2.5rem; }
+    .home-subtitle { font-size: 1.2rem; }
+}
+
+
+/* About section  */
+
+/* Section Styling */
+
+#about{
+    background: linear-gradient(56deg,#26c6da);
+}
+.about-section h2 {
+  background: linear-gradient(90deg, #75efff, #000000, #75efff,#000000 );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientText 3s ease infinite;
+}
+
+@keyframes gradientText {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.about-section p.text-muted {
+  font-size: 1rem;
+  color: #6c757d;
+}
+
+/* Card Styling */
+.about-card {
+  background: #fff;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card Hover Effect */
+.about-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Glow Border Effect */
+.about-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  padding: 4px;
+  background: linear-gradient(45deg, #0d6efd, #00c6ff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+/* Profile Image Styling */
+.about-section img {
+  border: 5px solid #fff;
+  transition: 0.4s;
+}
+
+.about-section img:hover {
+  transform: scale(1.05);
+}
+
+/* Highlight Text */
+.highlight {
+  color: #0d6efd;
+  font-weight: 600;
+  position: relative;
+}
+
+.highlight::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #0d6efd;
+  left: 0;
+  bottom: -3px;
+  border-radius: 2px;
+}
+
+/* Info Text */
+.about-card p {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* Button Styling */
+.about-card .btn {
+  border-radius: 25px;
+  padding: 8px 20px;
+  transition: 0.3s;
+}
+
+.about-card .btn:hover {
+  background-color: #0b5ed7;
+  transform: scale(1.05);
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+  .about-section h2 {
+    font-size: 2rem;
+  }
+
+  .about-card {
+    text-align: center;
+  }
+}
+
+
+
+
+/* Electrical Supplies page  */
+/* Make the card relative to hold the overlay */
+
+#about{
+    background: linear-gradient(56deg,#26c6da);
+}
+.flip-title {
+  display: inline-block;
+  animation: flipIn 1s ease forwards;
+  transform-origin: bottom;
+  transition: transform 0.5s ease, color 0.3s ease;
+  cursor: pointer; /* show it's interactive */
+}
+
+.flip-title:hover {
+  transform: rotateX(-15deg) scale(1.05); /* small tilt and zoom */
+  color: #0d6efd; /* optional: change color on hover */
+}
+.supply-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff;
+  border-radius: 15px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Lift card on hover */
+.supply-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* Overlay content */
+.supply-card::after {
+  content: attr(data-hover); /* Get text from data-hover attribute */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2); /* Blue translucent overlay */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Show overlay on hover */
+.supply-card:hover::after {
+  opacity: 1;
+}
+
+
+
+/* skills-section  page */
+
+
+
+/* Section Background */
+.skills-section {
+  background: linear-gradient(135deg,black, #29d1d7, #ffffff, #29d1d7 );
+}
+
+/* Highlight */
+.highlight {
+  color: #0d6efd;
+  font-weight: bold;
+}
+
+/* Skill Item */
+.skill-item span {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Progress Bar */
+.progress {
+  height: 8px;
+  border-radius: 10px;
+  background-color: #e9ecef;
+  overflow: hidden;
+}
+
+/* Animated Bar */
+.progress-bar {
+  transition: width 1.5s ease-in-out;
+}
+
+/* Hover Effect */
+.skill-item:hover .progress-bar {
+  filter: brightness(1.2);
+}
+
+/* Title */
+.skills-section h2 {
+  font-size: 2.5rem;
+}
+
+/* Responsive */
+.capabilities-title {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.5);       /* start smaller */
+  color: #0d6efd;              /* initial color */
+  animation: modalPop 1s ease forwards, colorShift 3s ease infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  80% {
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes colorShift {
+  0% { color: #0de9fd; }
+  25% { color: #000000; }
+  50% { color: #694646; }
+  75% { color: #00bcb5bd; }
+  100% { color: #000000; }
+}
+
+
+
+
+
+#experience {
+  background: linear-gradient(135deg,white,black, #29d1d7 );
+}
+/* Title Animations */
+.animate-title {
+  font-size: 2.8rem;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeSlideIn 1s forwards;
+  animation-delay: 0.2s;
+}
+
+.animate-subtitle {
+  font-size: 1.2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlideIn 1s forwards;
+  animation-delay: 0.4s;
+}
+
+/* Cards Row */
+.cards-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* Individual Card */
+.exp-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  width: 300px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* Hover Animation */
+.exp-card:hover {
+  transform: translateY(-15px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Card Content */
+.card-content {
+  padding: 25px;
+  text-align: center;
+}
+
+.card-content h5 {
+  font-weight: 600;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+/* Button Animation */
+.card-content .btn {
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.card-content .btn:hover {
+  transform: scale(1.1);
+  background: #0d6efd;
+}
+
+/* Keyframes */
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media(max-width: 992px) {
+  .exp-card {
+    width: 45%;
+  }
+}
+
+@media(max-width: 576px) {
+  .exp-card {
+    width: 90%;
+  }
+}
+
+
+.fw-bold {
+  font-weight: bold;
+  font-size: 3rem;
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* Background color fill animation */
+.fill-text {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1px #000; /* optional outline */
+  background: linear-gradient(90deg, #24e7f5 50%, #ffffff 50%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fillColor 3s linear forwards;
+}
+
+@keyframes fillColor {
+  0% {
+    background-position: -100% 0%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
